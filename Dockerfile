@@ -1,19 +1,39 @@
 # Base image
-FROM node:8.5.0
+FROM public.ecr.aws/amazonlinux/amazonlinux:2023
 
-## Create app directory
-RUN mkdir -p /usr/src/app
-WORKDIR /usr/src/app
+# Update system and install Node.js 20
+RUN dnf update -y && \
+    dnf install -y nodejs20 nodejs20-npm shadow-utils && \
+    dnf clean all
 
-## Install app dependencies
-COPY package.json /usr/src/app/
-RUN npm install
+# Create appuser
+RUN groupadd -r appuser && useradd -r -g appuser appuser
 
-# Bundle app source
-COPY . /usr/src/app
+# Create app directory
+WORKDIR /app
 
-## tell the port number the container should expose
+# Copy package files
+COPY --chown=appuser:appuser package*.json ./
+
+# Install dependencies (production only)
+RUN npm ci --only=production && \
+    npm cache clean --force
+
+# Copy TypeScript configuration and source code
+COPY --chown=appuser:appuser tsconfig.json ./
+COPY --chown=appuser:appuser src ./src
+
+# Install dev dependencies needed for build
+RUN npm install --only=development && \
+    npm run build && \
+    npm prune --production && \
+    npm cache clean --force
+
+# Switch to non-root user
+USER appuser
+
+# Expose application port
 EXPOSE 3000
 
-## run the application
-CMD ["npm", "run", "dev"]
+# Start the application
+CMD ["node", "build/server.js"]
