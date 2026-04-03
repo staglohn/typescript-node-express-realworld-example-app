@@ -1,0 +1,57 @@
+# Git
+.git
+.gitignore
+.gitmodules
+
+# Dependencies
+node_modules
+
+# Build artifacts
+build
+dist
+
+# Logs
+logs
+*.log
+npm-debug.log*
+
+# Environment files
+.env
+.env.*
+
+# IDE
+.vscode
+.idea
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Test files
+tests
+*.test.ts
+*.spec.ts
+
+# Documentation
+*.md
+readme.md
+README.md
+logo.png
+
+# Docker
+docker-compose.yml
+Dockerfile
+.dockerignore
+
+# MongoDB data
+conduit
+
+# TypeScript
+*.tsbuildinfo
+
+# Linting
+tslint.json
+.eslintrc*
