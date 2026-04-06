@@ -1,0 +1,49 @@
+# Git files
+.git
+.gitignore
+.gitmodules
+
+# Documentation
+*.md
+readme.md
+README.md
+logo.png
+
+# Docker files
+Dockerfile
+docker-compose.yml
+.dockerignore
+
+# IDE and editor files
+.vscode
+.idea
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Test files
+tests/
+*.test.ts
+*.spec.ts
+
+# Build artifacts (will be built in container)
+build/
+dist/
+
+# Logs
+logs/
+*.log
+
+# Dependencies (will be installed in container)
+node_modules/
+
+# Environment files
+.env
+.env.*
+
+# MongoDB data
+conduit/
